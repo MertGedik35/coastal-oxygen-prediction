@@ -7,6 +7,7 @@ CENG399 · Izmir Institute of Technology · Group 8
 [![Study tests](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/tests.yml)
 [![Frozen protocol checks](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/final-protocol.yml/badge.svg?branch=main)](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/final-protocol.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb)
+[![Code license: BSD 3-Clause](https://img.shields.io/badge/Code%20license-BSD%203--Clause-blue)](LICENSE)
 
 This project investigates whether concurrent water-quality measurements and calendar features can estimate dissolved oxygen (DO) concentrations at Jug Bay on the Patuxent River, Maryland. DO is important for aquatic ecosystems; estimating it from other measurements may help characterize water quality when direct readings are unavailable. The study is a regression experiment, not a forecast or a substitute for calibrated sensors.
 
@@ -118,6 +119,12 @@ See [reproduction instructions](docs/reproduction.md) for exact download setting
 | [docs/](docs/) | Study documentation and aggregate figures |
 | [config/](config/) | Frozen evaluation protocol |
 | [tests/](tests/) | Automated tests |
+
+## License and data rights
+
+Original research software (Python source, executable notebook code, tests and software configuration) is available under the [BSD 3-Clause License](LICENSE), to the extent that the contributors hold or are authorized to grant the relevant rights. The license does not imply endorsement by Izmir Institute of Technology or the data provider.
+
+The software license does not grant rights to Maryland DNR measurements, derived datasets, trained model artifacts, research figures, reports, or other third-party materials. The [Maryland DNR data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf) remains applicable. Obtain source data from the provider and follow its attribution and redistribution requirements. When using the research software in scholarly work, please acknowledge this repository and cite the original data source.
 
 ## References and acknowledgements
 
