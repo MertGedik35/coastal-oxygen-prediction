@@ -41,6 +41,12 @@ class StudyTests(unittest.TestCase):
         self.assertAlmostEqual(result["low_do_precision"], 0.5)
         self.assertIsNone(study.metrics([6, 7], [6, 7])["low_do_recall"])
 
+    def test_legacy_test_route_is_disabled(self):
+        with self.assertRaisesRegex(ValueError, "Legacy test route disabled"):
+            study.experiment(None, None, evaluate_test=True)
+        with self.assertRaisesRegex(ValueError, "Legacy test route disabled"):
+            study.run(None, None, None, evaluate_test=True)
+
     def test_feature_exclusion(self):
         self.assertNotIn(study.TARGET, study.MODEL_FEATURES)
         self.assertNotIn("do_saturation", study.MODEL_FEATURES)
