@@ -34,9 +34,9 @@ For the CSV schema, units, quality checks and original snapshot checksum, see th
 
 1. [Open the study notebook](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb) in a fresh runtime. Run the setup cell to clone the repository and install dependencies.
 2. In the source-file cell, answer n to the Drive prompt if you prefer a local upload. Leave the input path blank and upload your downloaded CSV. Alternatively mount your own Drive and provide the full CSV path.
-3. Enter a new empty output directory, for example /content/jug_bay_run. To retain the outputs after the session ends, use a directory in your own mounted Drive or download the outputs before disconnecting.
-4. The notebook uses the checked-in mapping for the verified schema. Confirm the metadata checks, then run data preparation and validation. The results appear in the notebook and output directory.
-5. Review validation. The legacy 2025 evaluation cell is disabled pending approval and a dedicated workflow.
+3. Choose the output parent folder. The notebook creates a unique reproduction directory and never overwrites the original or existing hourly CSV.
+4. Review the schema and documented QA limitations, run data preparation, and optionally compare the reconstructed hourly CSV with an authorized reference copy. Original-snapshot counts are checked automatically; reference values are compared by column name and timestamp, independently of CSV byte formatting.
+5. Review the training-only EDA and reproduction.json evidence. Use the printed hourly CSV path in the separate training notebook below. The 2025 model evaluation remains disabled pending approval and a dedicated workflow.
 
 ### Hands-on model training and hyperparameter comparison
 
