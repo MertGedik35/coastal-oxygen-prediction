@@ -156,6 +156,8 @@ def models():
 
 
 def experiment(df, out, evaluate_test=False):
+    if evaluate_test:
+        raise ValueError("Legacy test route disabled; see docs/model-selection.md.")
     train, validation, test = split(add_features(df))
     eda(train, out)
     predictions = {"seasonal_median": seasonal_prediction(train, validation)}
@@ -168,26 +170,12 @@ def experiment(df, out, evaluate_test=False):
     chosen = min(candidates, key=lambda name: validation_scores[name]["rmse"])
     result = {"selected_model": chosen, "train_rows": len(train), "validation_rows": len(validation), "test_rows": len(test)}
     (out / "selection.json").write_text(json.dumps(result, indent=2))
-    if evaluate_test:
-        development = pd.concat([train, validation])
-        # Refit the locked choice only after team approval of validation results.
-        model = models()[chosen]
-        model.fit(development[MODEL_FEATURES], development[TARGET])
-        pred = model.predict(test[MODEL_FEATURES])
-        ref = seasonal_prediction(development, test)
-        pd.DataFrame({chosen: metrics(test[TARGET], pred), "seasonal_median": metrics(test[TARGET], ref)}).T.to_csv(out / "test_metrics.csv")
-        details = test[["timestamp", TARGET]].copy()
-        details["prediction"] = pred
-        details["seasonal_reference"] = ref
-        details.to_csv(out / "test_predictions.csv", index=False)
-        seasonal = []
-        for month, group in details.groupby(details.timestamp.dt.month):
-            seasonal.append({"month": int(month), **metrics(group[TARGET], group.prediction)})
-        pd.DataFrame(seasonal).to_csv(out / "test_monthly_errors.csv", index=False)
     return result
 
 
 def run(path, mapping, output, station_column=None, evaluate_test=False):
+    if evaluate_test:
+        raise ValueError("Legacy test route disabled; see docs/model-selection.md.")
     out = Path(output)
     out.mkdir(parents=True, exist_ok=True)
     df, audit = prepare(path, mapping, station_column)
@@ -202,6 +190,6 @@ if __name__ == "__main__":
     parser.add_argument("--mapping", type=Path, required=True, help="JSON mapping of canonical fields to source headers")
     parser.add_argument("--output", type=Path, default=Path("outputs"))
     parser.add_argument("--station-column")
-    parser.add_argument("--test", action="store_true", help="Evaluate held-out 2025 only after model selection is approved")
+    parser.add_argument("--test", action="store_true", help="Disabled; use the future dedicated approved evaluation workflow")
     args = parser.parse_args()
     print(run(args.csv, json.loads(args.mapping.read_text()), args.output, args.station_column, args.test))
