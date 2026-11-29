@@ -33,3 +33,23 @@ The training notebook was executed by a team member in Google Colab. The saved t
 The selected HGB configuration gives the lowest observed 2024 RMSE and detects 399 of 851 low-DO observations; it misses 452. Its improvement over the earlier nine-feature HGB run is very small in RMSE (0.75188 to 0.75124); recall increases from 42.66% to 46.89%. The earlier run used a different scikit-learn version, so the difference cannot be attributed solely to hyperparameters. The shallower selected forest has slightly worse 2024 RMSE than the earlier deeper nine-feature forest despite better 2023 tuning RMSE. The measured-only forest in the earlier experiment still has higher low-DO recall (57.58%). These findings support a provisional RMSE-oriented HGB choice, not a claim of reliable low-oxygen warning performance.
 
 The hands-on training notebook ran through its comparison cell with actual data. The original raw-to-hourly Colab pipeline and independent team reproduction are separate checks. The small candidate search is not exhaustive. Keep 2025 held out until the team locks the selected configuration, code revision and evaluation protocol. The current primary study script uses fixed initial settings rather than the selected 63-leaf HGB configuration; the final test workflow must explicitly use the locked settings before any test evaluation.
+
+
+## Development model export and diagnostics
+
+The team subsequently ran the export cell in the same Colab session. The saved validation CSV was read back and agrees with the original tuned metrics to floating-point precision. The export routine refits the selected settings through 2023, checks validation metrics, serializes each model and reloads it to compare predictions. The successful notebook output and Drive file inventory confirm this workflow completed. The binaries were not independently loaded by the reviewer.
+
+Export revision: `68345469f5822e54413294217a138fa6cea2eeb2`. The saved manifest records joblib 1.6.0, the same input SHA-256, the nine features, the selected parameters and the following model checksums:
+
+| Artifact | Bytes | SHA-256 recorded by export |
+| --- | ---: | --- |
+| ridge.joblib | 1129 | 297fbe188fd96adba90a012cfda58f0872fc9ec7cccf13dfdf897a82a372a43d |
+| hist_gradient_boosting.joblib | 522160 | 9671398b193e4c70b3aca792bf036754070190be6b73021ba7ba9ff616b615ed |
+| random_forest.joblib | 11609318 | a55d6986dfc9bc753ba45b59cc402e790f17c94991efb1e7d3e0b5603230d9b0 |
+| seasonal_median.json | 233 | c080cfb3d76f363262d56399a7379d1bd8d92d93357502fcbf6fa38e421ae7a0 |
+
+Nine model diagnostic PNGs and four additional training EDA PNGs were found in restricted Drive, along with the verified validation metrics and monthly error CSV. Binaries, private links and figures with individual observations are not redistributed in this repository.
+
+### Preliminary monthly error interpretation (2024)
+
+The HGB candidate has its largest monthly RMSE in September (1.210 mg/L), followed by August (1.006 mg/L) and October (0.943 mg/L). April has the smallest monthly RMSE (0.486 mg/L). Low-DO recall is 69.39% in August (170/245), 46.49% in September (106/228), and 12.28% in October (14/114). It detects none of the 7 May or 26 June low-DO observations. Months with no actual low-DO observations have undefined recall, not zero recall. The observed-versus-predicted plot indicates overprediction at some low observed values; this is consistent with missed low-oxygen observations and warrants care in interpreting the model as a warning system. These are validation diagnostics only; the 2025 test remains untouched. A formal model lock, team review, raw-to-hourly Colab reproduction and independent binary checksum verification remain outstanding.
