@@ -42,11 +42,21 @@ def analyze(csv,out):
     for name,grouping in [('month',train.timestamp.dt.month),('hour',train.timestamp.dt.hour)]:
         stats=train.groupby(grouping).do.agg(median='median',q25=lambda x:x.quantile(.25),q75=lambda x:x.quantile(.75),count='size',low_fraction=lambda x:(x<5).mean()); stats.to_csv(out/f'{name}_do.csv')
         fig,ax=plt.subplots(figsize=(8,4)); ax.plot(stats.index,stats['median'],marker='o'); ax.fill_between(stats.index,stats.q25,stats.q75,alpha=.2,label='Interquartile range'); ax.axhline(5,ls='--',label='5 mg/L'); ax.set(xlabel=name.title(),ylabel='DO (mg/L)',xticks=stats.index); ax.legend(); fig.tight_layout(); fig.savefig(out/f'{name}_do.png',dpi=180); plt.close(fig)
-    rows=[]
+    reference = val.timestamp.dt.month.map(train.groupby(train.timestamp.dt.month).do.median()).fillna(train.do.median()).to_numpy()
+    actual=val.do.to_numpy(); low=actual<5; alert=reference<5; tp=int((low&alert).sum())
+    rows=[dict(model='seasonal_median',features='month',mae=mean_absolute_error(actual,reference),rmse=np.sqrt(mean_squared_error(actual,reference)),r2=r2_score(actual,reference),low_do_recall=tp/int(low.sum()) if low.any() else None,low_do_precision=tp/int(alert.sum()) if alert.any() else None,fit_predict_seconds=None)]
+    pd.DataFrame(rows).to_csv(out/'feature_ablation.csv',index=False)
     for feature_set,features in [('measured',FEATURES),('measured_calendar',FEATURES+CALENDAR)]:
-        models={'ridge':make_pipeline(StandardScaler(),Ridge(alpha=1.0)), 'hist_gradient_boosting':HistGradientBoostingRegressor(max_iter=150,max_leaf_nodes=31,early_stopping=False,random_state=42),'random_forest':RandomForestRegressor(n_estimators=100,max_depth=16,min_samples_leaf=5,n_jobs=2,random_state=42)}
+        models={'ridge':make_pipeline(StandardScaler(),Ridge(alpha=1.0)), 'hist_gradient_boosting':HistGradientBoostingRegressor(max_iter=150,max_leaf_nodes=31,early_stopping=False,random_state=42),'random_forest':RandomForestRegressor(n_estimators=100,max_depth=16,min_samples_leaf=5,n_jobs=4,random_state=42,warm_start=True)}
         for name,model in models.items():
-            start=time.perf_counter(); model.fit(train[features],train.do); pred=model.predict(val[features]); elapsed=time.perf_counter()-start
+            start=time.perf_counter()
+            if name=='random_forest':
+                for trees in range(10,101,10):
+                    model.set_params(n_estimators=trees)
+                    model.fit(train[features],train.do)
+            else:
+                model.fit(train[features],train.do)
+            pred=model.predict(val[features]); elapsed=time.perf_counter()-start
             actual=val.do.to_numpy(); low=actual<5; alert=pred<5; tp=int((low&alert).sum())
             rows.append(dict(model=name,features=feature_set,mae=mean_absolute_error(actual,pred),rmse=np.sqrt(mean_squared_error(actual,pred)),r2=r2_score(actual,pred),low_do_recall=tp/int(low.sum()) if low.any() else None,low_do_precision=tp/int(alert.sum()) if alert.any() else None,fit_predict_seconds=elapsed)); print(rows[-1],flush=True); pd.DataFrame(rows).to_csv(out/'feature_ablation.csv',index=False)
     (out/'run_metadata.json').write_text(json.dumps(dict(train_rows=len(train),validation_rows=len(val),pandas=pd.__version__,numpy=np.__version__,scikit_learn=sklearn.__version__),indent=2))
