@@ -27,7 +27,7 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(audit["raw_rows"], 5)
         self.assertEqual(audit["inadmissible_rows"], 1)
         self.assertEqual(audit["hourly_rows"], 2)
-        self.assertAlmostEqual(audit["hourly_low_do_fraction"], 0.5)
+        self.assertAlmostEqual(audit["training_hourly_low_do_fraction"], 0.5)
 
     def test_chronological_split(self):
         frame = pd.DataFrame({"timestamp": pd.to_datetime(["2023-01-01", "2024-01-01", "2025-01-01"])})
