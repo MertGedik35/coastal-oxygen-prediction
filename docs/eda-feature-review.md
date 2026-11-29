@@ -32,8 +32,10 @@ MAE and RMSE are in mg/L. Low-DO recall and precision use actual and predicted D
 | HistGradientBoosting | Measured | 0.62674 | 0.81114 | 0.88155 | 0.49706 | 0.68447 |
 | HistGradientBoosting | Measured + calendar | 0.59038 | 0.75188 | 0.89823 | 0.42656 | 0.63796 |
 | Random Forest | Measured | 0.66739 | 0.85141 | 0.86950 | 0.57579 | 0.69504 |
+| Random Forest | Measured + calendar | 0.60790 | 0.77196 | 0.89272 | 0.45476 | 0.70364 |
+| Seasonal median | Month only | 1.05904 | 1.31197 | 0.69012 | 0.00000 | Undefined (no alerts) |
 
-The sixth experiment (Random Forest with calendar features) did not finish within the execution limit. No score is reported for it. Calendar features lower Ridge RMSE by about 10.2% and gradient boosting RMSE by about 7.3%. However, gradient boosting low-DO recall falls from 49.71% to 42.66%, an important trade-off. Random Forest with measured features has the highest observed low-DO recall among completed runs. Do not lock model selection until the missing comparison and seasonal reference are evaluated. No held-out test score is reported.
+The sixth experiment was completed on 2026-11-29 using the same 100-tree forest settings and seed with warm_start in batches of ten trees and four workers. The seasonal reference uses training monthly medians. Calendar features reduce Ridge, Random Forest and gradient boosting RMSE by about 10.2%, 9.3% and 7.3%, respectively. The nine-feature gradient boosting candidate has the lowest observed RMSE (42.69% lower than the seasonal reference), but its low-DO recall is only 42.66%. The five-feature forest has the highest observed low-DO recall (57.58%). There are 851 actual low-DO validation observations; the seasonal reference predicts none. Precision for the reference is undefined. These are validation comparisons at the fixed 5 mg/L threshold, not held-out performance. No hyperparameter sweep was performed; the primary candidate is provisional until team review and the methodology lock. No held-out test score is reported.
 
 ## Reproduce
 
@@ -43,4 +45,4 @@ After running the primary preparation workflow, run:
 python src/eda_features.py outputs/hourly_data.csv --output outputs/feature_review
 ```
 
-The script generates six PNGs and aggregate CSV tables. It writes completed feature-comparison rows incrementally so interrupted experiments leave usable results. Python dependencies are in requirements.txt. This local run used pandas 2.2.3 and scikit-learn 1.8.0. The complete six-run experiment, Colab execution and CI status remain to be verified. No raw or derived row-level measurements are published here.
+The script generates six PNGs and aggregate CSV tables. It writes completed feature-comparison rows incrementally so interrupted experiments leave usable results. Python dependencies are in requirements.txt. This local run used pandas 2.2.3 and scikit-learn 1.8.0. All six configurations and the seasonal reference have measured local results; the revised combined script has not been rerun end-to-end. Colab execution and CI status remain unverified. No raw or derived row-level measurements are published here.
