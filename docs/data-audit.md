@@ -27,3 +27,72 @@ Among training observations, the original complete data had 46,322 low-DO measur
 Training turbidity reaches 1,139.1 in the column labelled NTU; investigate against provider metadata rather than discarding high readings arbitrarily. The supplied CSV contains no explicit quality-flag columns. It does not establish sensor calibration or unit consistency over all years. The audit is based on the supplied file and conservative checks, not independent provider-level QA. No validation or test model scores are asserted here. The raw and derived row-level data are not redistributed.
 
 Source: [Maryland DNR continuous monitoring](https://eyesonthebay.dnr.maryland.gov/contmon/ContMon.cfm).
+
+
+## Detailed quality and sampling review (2026-11-29)
+
+A second computation from the original CSV reproduced all 173,276 hourly rows and seven columns (numeric comparison tolerance 1e-12) against the existing processed file. The source SHA-256 was rechecked. The [quality audit script](../src/quality_audit.py) ran locally with pandas 2.2.3; it computes annual completeness, timestamp gaps, training-only IQR flags and hourly sensitivity:
+
+```bash
+python src/quality_audit.py data/raw/jug_bay.csv --output outputs/quality_audit.json
+```
+
+### Completeness and continuity
+
+| Year | Complete observations (%) |
+| --- | ---: |
+| 2003 | 91.02 |
+| 2004 | 94.37 |
+| 2005 | 98.13 |
+| 2006 | 81.02 |
+| 2007 | 75.41 |
+| 2008 | 87.79 |
+| 2009 | 85.91 |
+| 2010 | 90.51 |
+| 2011 | 90.33 |
+| 2012 | 71.43 |
+| 2013 | 84.35 |
+| 2014 | 70.90 |
+| 2015 | 88.47 |
+| 2016 | 71.17 |
+| 2017 | 76.28 |
+| 2018 | 97.96 |
+| 2019 | 92.77 |
+| 2020 | 94.41 |
+| 2021 | 99.88 |
+| 2022 | 94.59 |
+| 2023 | 96.03 |
+
+There are seven gaps exceeding 24 hours in the recorded timestamps through 2025; the longest is 26 days 1 hour 45 minutes. Missingness and recording gaps are different phenomena. Do not interpolate through such gaps or assume that missing observations are random. Of the training hours, 151,381 of 157,391 have their selected observation at minute zero; other minutes are possible because the rule retains the first complete observation actually available.
+
+### Statistical extremes before hourly sampling
+
+Training complete admissible observations only (n = 626,777). IQR flags use Q1 - 1.5 IQR and Q3 + 1.5 IQR; flags are diagnostic, not deletion rules.
+
+| Variable | Min | Max | IQR flags |
+| --- | ---: | ---: | ---: |
+| Temperature | -0.24 | 33.51 | 0 |
+| Salinity | 0.03 | 2.62 | 50772 |
+| pH | 5.53 | 9.10 | 19207 |
+| Turbidity | 1.30 | 1156.60 | 48301 |
+| Depth | 0.00 | 2.716 | 125 |
+| DO | 0.58 | 15.60 | 0 |
+
+No training row with both Fahrenheit and Celsius measurements differs by more than 0.1 °C after conversion. This checks internal agreement, not sensor accuracy. Retain statistical extremes pending evidence of invalidity; do not clip the target.
+
+### Sensitivity of hourly sampling to low oxygen
+
+| Metric | Training hours |
+| --- | ---: |
+| At least one complete original measurement below 5 mg/L | 13,796 |
+| First complete measurement below 5 mg/L | 11,684 |
+| Any-low hours missed by first-measurement sampling | 2,112 |
+| Hourly mean of complete measurements below 5 mg/L | 11,574 |
+
+First-measurement sampling retains 84.69% of hours containing at least one low reading; 15.31% are missed. This is a sampling diagnostic, not model recall. The prevalence comparison above is insufficient to establish event preservation. Keep the primary instantaneous-estimation target rather than switching to hourly averages (which change the estimand). Describe the loss of brief low-DO observations as a limitation.
+
+### Provider metadata and unresolved checks
+
+The [2024 DNR metadata](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/metadata/MdDNR2024CMonProj.html) identifies Jug Bay as PXT0455, with the sonde deployed 0.3 m above the bottom, and documents calibration and masking of suspect data. It describes NTU/FNU instrumentation and allows some small negative turbidity readings when calibration supports them. The supplied complete rows have no negative turbidity; the current conservative filter therefore does not remove such rows from this snapshot. Metadata for the entire 2003–2025 period, the export time convention, unit transitions, and station-specific calibration records remain unverified. The public download page explicitly marks 2026 as provisional. Retain 2025 as held out; no model was fitted or test performance examined in this review.
+
+The local audit and independent hourly-file comparison passed. Full Colab execution and GitHub Actions test status are not established by this check. The team should review the sampling limitation and metadata before locking the final methodology.
