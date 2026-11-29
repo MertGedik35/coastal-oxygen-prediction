@@ -22,7 +22,13 @@ The target is DO (mg/L). Measured predictors are temperature, salinity, pH, samp
 
 ## Exploratory data analysis
 
-![Training-only Pearson correlations with DO](docs/figures/correlations.svg)
+<img src="docs/figures/distributions.png" alt="Histograms of six water-quality variables in the training dataset" width="100%">
+
+*Figure 1. Training-only distributions (2003–2023; 157,391 hourly observations). Salinity and turbidity have long upper tails.*
+
+<img src="docs/figures/correlation_matrix.png" alt="Pearson correlation matrix for the training dataset" width="720">
+
+*Figure 2. Training-only Pearson correlation matrix. The original plots use the exported NTU column label; historical NTU/FNU comparability remains unresolved.*
 
 Temperature has the strongest linear association with DO (r = −0.828), consistent with lower oxygen solubility in warmer water. The training median DO is 12.03 mg/L in February and 5.71 mg/L in August. These descriptive patterns motivate calendar features but do not establish causation. The [EDA notes](docs/eda-feature-review.md) describe the full exploratory analysis, including distributions, scatter plots and seasonal summaries.
 
@@ -30,7 +36,9 @@ Temperature has the strongest linear association with DO (r = −0.828), consist
 
 Hyperparameters were selected by 2023 RMSE after fitting through 2022; selected configurations were refitted through 2023 and compared on 2024. A seasonal median serves as the reference alongside three ML algorithms.
 
-![2024 validation RMSE comparison](docs/figures/validation_rmse.svg)
+![2024 validation RMSE comparison](docs/figures/validation_rmse.png)
+
+*Figure 3. Original Colab model comparison for the nine-feature candidates and seasonal reference. The later eight-feature sensitivity result appears in the table below.*
 
 | Model | MAE (mg/L) | RMSE (mg/L) | R² |
 | --- | ---: | ---: | ---: |
@@ -48,12 +56,26 @@ See [hyperparameter comparison](docs/colab-training-2026-11-29.md), [turbidity s
 
 The frozen model was refitted on 165,226 observations through 2024 and evaluated on 8,050 held-out observations in 2025.
 
-![2025 held-out RMSE comparison](docs/figures/test_rmse.svg)
+<img src="docs/figures/test_rmse.png" alt="Held-out 2025 RMSE comparison: eight-feature HGB and seasonal median" width="640">
+
+*Figure 4. Original held-out model comparison. Lower RMSE is better.*
 
 | Model | MAE (mg/L) | RMSE (mg/L) | R² | Low-DO recall | Low-DO precision |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **HGB (8)** | 0.5750 | 0.7708 | 0.9288 | 48.08% | 95.92% |
 | Seasonal median | 1.0615 | 1.2986 | 0.7978 | 0% | Undefined |
+
+### Error diagnostics
+
+![Monthly RMSE in 2025](docs/figures/test_monthly_rmse.png)
+
+*Figure 5. Monthly RMSE for the frozen HGB model and seasonal reference.*
+
+![Histogram of held-out 2025 residuals](docs/figures/test_residuals.png)
+
+*Figure 6. Distribution of observed minus predicted DO. Negative residuals indicate overestimation; the dashed line marks zero error.*
+
+### Low-oxygen screening
 
 ![Low dissolved oxygen screening results](docs/figures/low_do_screening.svg)
 
@@ -78,7 +100,7 @@ Download an authorized export from the [MD DNR portal](https://eyesonthebay.dnr.
 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/model_training.ipynb) | Model training and validation |
 | [Final evaluation notebook](notebooks/final_evaluation.ipynb) | Read-only inspection of saved test artifacts for authorized users |
 
-See [reproduction instructions](docs/reproduction.md) for exact download settings, Colab steps and local execution. The repository contains code, aggregate results and documented procedures. Raw/processed measurements, row-level predictions, model binaries and plots containing individual measurements remain in restricted storage. The charts above visualize aggregate values already reported in the linked study notes.
+See [reproduction instructions](docs/reproduction.md) for exact download settings, Colab steps and local execution. The repository contains code, aggregate results and documented procedures. Raw/processed measurements, row-level predictions, model binaries and plots containing individual measurements remain in restricted storage. The six PNG figures above are original Matplotlib outputs from the training-only EDA, 2024 model development and frozen 2025 evaluation. Only aggregate statistical figures are published; individual-observation scatter plots, raw/processed CSVs, row-level predictions and trained model files remain in restricted storage. The workflow diagram and screening illustration summarize documented counts.
 
 ## Repository structure
 
@@ -93,5 +115,7 @@ See [reproduction instructions](docs/reproduction.md) for exact download setting
 
 ## References and acknowledgements
 
-- Maryland Department of Natural Resources, Resource Assessment Service, [Eyes on the Bay](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/DataInfo.cfm). See the [data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf) before redistributing data.
+Data included in this document were provided by the Maryland Department of Natural Resources Tidewater Ecosystem Assessment Division.
+
+- Maryland Department of Natural Resources, [Eyes on the Bay](https://www.eyesonthebay.net). See the [data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf) before redistributing data.
 - AI-assisted development is used in this project. Team members must review, run and explain their work and disclose actual AI use in course submissions.
