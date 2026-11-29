@@ -32,7 +32,7 @@ def prepare(path, mapping, station_column=None):
     if station_column is not None:
         if station_column not in raw:
             raise ValueError("Station column not found.")
-        raw = raw.loc[raw[station_column].astype(str).str.strip().str.upper() == "JUG"]
+        raw = raw.loc[raw[station_column].astype(str).str.strip().str.upper().isin(["JUG", "PATUXENT RIVER - JUG BAY"])]
     counts["station_rows"] = len(raw)
     missing_headers = set(mapping.values()) - set(raw.columns)
     if missing_headers:
@@ -63,14 +63,14 @@ def prepare(path, mapping, station_column=None):
     if df.empty:
         raise ValueError("No admissible complete observations. Check the source and mapping.")
     counts["complete_admissible_rows"] = len(df)
-    counts["raw_low_do_fraction"] = float((df[TARGET] < THRESHOLD).mean())
     counts["training_raw_low_do_fraction"] = float(
         (df.loc[df.timestamp.dt.year <= 2023, TARGET] < THRESHOLD).mean()
     ) if (df.timestamp.dt.year <= 2023).any() else None
     df["hour_bucket"] = df.timestamp.dt.floor("h")
     hourly = df.drop_duplicates("hour_bucket").drop(columns="hour_bucket").copy()
     counts["hourly_rows"] = len(hourly)
-    counts["hourly_low_do_fraction"] = float((hourly[TARGET] < THRESHOLD).mean())
+    training_hourly = hourly.loc[hourly.timestamp.dt.year <= 2023, TARGET]
+    counts["training_hourly_low_do_fraction"] = float((training_hourly < THRESHOLD).mean()) if len(training_hourly) else None
     counts["rows_by_year"] = {str(k): int(v) for k, v in hourly.timestamp.dt.year.value_counts().sort_index().items()}
     return hourly.reset_index(drop=True), counts
 
