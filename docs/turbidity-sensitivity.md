@@ -1,5 +1,7 @@
 # Turbidity sensitivity — 29 November 2026
 
+Historical development-only comparison. The eight-feature protocol was subsequently approved and evaluated on 2025; see [final results](final-results-2025.md). The reported validation trade-offs remain unchanged.
+
 The [historical metadata review](historical-metadata.md) found unresolved comparability of reported turbidity (NTU/FNU). A paired experiment compares the existing nine-feature HGB candidate against an eight-feature variant without turbidity. Both use identical complete-case hourly observations (157,391 through 2023, 7,835 in 2024), identical settings (learning_rate=0.1, max_iter=150, max_leaf_nodes=63, early_stopping=False, random_state=42) and the same calendar encoding. This isolates the feature change rather than altering which rows are retained. The eight-feature experiment does not establish performance on rows with missing turbidity.
 
 Input SHA-256: a040dcf295bbb36b9bd1bc021b457a577d2333c1e3153be49142827ff8247154. Local environment: Python 3.13.5, pandas 2.2.3, NumPy 2.3.5, scikit-learn 1.8.0. Both variants were refitted in that environment; the nine-feature results agree with the earlier Colab result at reported precision. The 2025 year was excluded before feature creation or fitting; no 2025 metrics were calculated.

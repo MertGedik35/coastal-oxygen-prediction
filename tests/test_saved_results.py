@@ -1,4 +1,5 @@
 """Synthetic fixtures test read-only artifact checks without real data."""
+import ast
 import json
 import sys
 import tempfile
@@ -11,6 +12,18 @@ import saved_results as saved
 
 
 class SavedResultsTests(unittest.TestCase):
+    def test_original_protocol_unchanged(self):
+        path = Path(__file__).resolve().parents[1] / "config/final_protocol.json"
+        self.assertEqual(saved.digest(path), "704ec72ef65a71275c995e1f015de92eac99e7616c1914864920ab65ea06761c")
+
+    def test_notebook_code_parses(self):
+        root = Path(__file__).resolve().parents[1]
+        for path in sorted((root / "notebooks").glob("*.ipynb")):
+            for index, cell in enumerate(json.loads(path.read_text())["cells"]):
+                if cell["cell_type"] == "code":
+                    ast.parse("".join(cell["source"]), filename=f"{path.name}:{index}")
+                    self.assertEqual(cell.get("outputs", []), [])
+
     def test_paths(self):
         root = Path("outputs")
         self.assertEqual(saved.artifact_path(root, "test_metrics.csv"), root / "metrics/test_2025/test_metrics.csv")

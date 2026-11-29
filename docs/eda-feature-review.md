@@ -1,5 +1,7 @@
 # Exploratory analysis and calendar features
 
+Historical development-stage record. The final evaluation has since been completed; see [final results](final-results-2025.md). Statements about pending approval, CI and execution describe the original experiment stage, not the current repository.
+
 Run date: 2026-11-29. Source: hourly Jug Bay dataset reconstructed from the team's original DNR export (see [data audit](data-audit.md)). The processed CSV SHA-256 for this run was a040dcf295bbb36b9bd1bc021b457a577d2333c1e3153be49142827ff8247154. All descriptive plots use 157,391 training observations through 2023. The feature experiment uses 7,835 validation observations from 2024. The 2025 test period is excluded.
 
 ## Descriptive results

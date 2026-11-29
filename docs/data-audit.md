@@ -1,5 +1,7 @@
 # Jug Bay export audit
 
+The audit sections below preserve their original stages. Colab reconstruction and software CI subsequently passed, and the frozen 2025 evaluation is complete. See [final results](final-results-2025.md). Historical instrument and timestamp limitations remain unresolved.
+
 Source file: EOTBData_Patuxent_04Apr03_TO_28Oct26.csv
 SHA-256: 2b02f385b65ed11c1c23d72443915cc4020c7a6e95e483fe995bc48907f24d79
 

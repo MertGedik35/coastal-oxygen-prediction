@@ -1,5 +1,7 @@
 # Historical measurement metadata review
 
+This is a historical review before the final protocol was selected. The later [turbidity sensitivity](turbidity-sensitivity.md) supported the eight-feature model; the [2025 evaluation](final-results-2025.md) is now complete. The unresolved metadata questions remain limitations.
+
 Reviewed 2026-11-29. This is a source-based review, not a re-calibration of the observations. No 2025 performance was evaluated.
 
 ## Station and sampling

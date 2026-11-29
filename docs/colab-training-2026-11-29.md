@@ -1,5 +1,7 @@
 # Colab hyperparameter experiment — 29 November 2026
 
+Historical tuning and export record. The raw-to-hourly reconstruction, eight-feature sensitivity, final protocol and 2025 evaluation were subsequently completed; see [data audit](data-audit.md), [turbidity sensitivity](turbidity-sensitivity.md) and [final results](final-results-2025.md). Development-stage pending items below are retained as historical evidence.
+
 The training notebook was executed by a team member in Google Colab. The saved tuning tables, aggregate validation CSV and run metadata were read back from the restricted project Drive. No private Drive links or row-level observations are included here.
 
 - Code revision: `c59bbc997c1311f14932b571fb1b7e4f5da8a393`
