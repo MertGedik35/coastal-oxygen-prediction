@@ -31,7 +31,7 @@ Training: 2003–2023; validation: 2024; held-out test: 2025. Feature scaling is
 
 ## Current evidence
 
-The workflow and experimental design are documented here. Empirical results will be reported only after the source export is obtained, its columns and units are checked, and the analyses are run. A single station does not establish geographic generalization.
+The supplied export contains 817,752 observations. Excluding provisional 2026 data and incomplete rows leaves 690,113 observations; hourly subsampling produces 173,276. See the [data audit](docs/data-audit.md) for missing counts, development-only prevalence and preliminary correlations. The actual CSV header mapping is included in the repository. Model performance and provider metadata still require verification. A single station does not establish geographic generalization.
 
 ## Collaboration
 
