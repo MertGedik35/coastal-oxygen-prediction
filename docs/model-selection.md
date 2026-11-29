@@ -44,3 +44,7 @@ All 851 low-DO observations fall in these months. September has the highest mont
 - Keep row-level predictions and model binaries in restricted storage. Publish permitted aggregate results only. If a material protocol issue is discovered after test evaluation, report it transparently; do not silently retune and reuse the test year as an independent test.
 
 This is a proposal, not a record of team approval or a completed test. The small tuning grid and single-station data limit conclusions. Further historical sensor metadata review and independent model-byte verification remain open.
+
+## Subsequent development sensitivity
+
+The [turbidity sensitivity experiment](turbidity-sensitivity.md) compares the original nine-feature candidate and an eight-feature variant on the same rows, with identical HGB parameters. The eight-feature variant achieves 0.741604 mg/L RMSE and 44.42% low-DO recall. It is the recommended provisional primary candidate for owner review; the original nine-feature protocol above is not yet approved and must not be executed as a final evaluation. Freeze the explicit feature set, parameters and source snapshot before any 2025 evaluation. No final test has been performed.
