@@ -1,6 +1,6 @@
 # Model selection and validation error review
 
-Decision status: proposed for team review, 29 November 2026. No 2025 performance has been calculated.
+Historical development-stage record, 29 November 2026. The nine-feature proposal below was superseded by the eight-feature candidate before the final test. See the [completed protocol](final-protocol.md) and [held-out results](final-results-2025.md).
 
 ## Primary selection
 
@@ -34,7 +34,7 @@ The selected candidate misses 452 of 851 low-DO observations (53.11%) and raises
 
 All 851 low-DO observations fall in these months. September has the highest monthly HGB RMSE, April the lowest (0.486 mg/L). The observed/predicted plot shows overestimation for some low observations. These diagnostics do not establish a causal seasonal mechanism. Monthly metrics are sensitive to sample counts and coverage. The input time convention remains unresolved.
 
-## Proposed final evaluation protocol
+## Historical nine-feature proposal (superseded)
 
 - Input: the existing hourly snapshot, SHA-256 `a040dcf295bbb36b9bd1bc021b457a577d2333c1e3153be49142827ff8247154`. Preserve the cleaning and hourly rule; do not tune on test data.
 - Primary candidate: the exact HGB configuration above. Refit using all observations through 2024 (165,226 rows); evaluate only on 2025 (8,050 rows).
@@ -47,4 +47,4 @@ This is a proposal, not a record of team approval or a completed test. The small
 
 ## Subsequent development sensitivity
 
-The [turbidity sensitivity experiment](turbidity-sensitivity.md) compares the original nine-feature candidate and an eight-feature variant on the same rows, with identical HGB parameters. The eight-feature variant achieves 0.741604 mg/L RMSE and 44.42% low-DO recall. It is the recommended provisional primary candidate for owner review; the original nine-feature protocol above is not yet approved and must not be executed as a final evaluation. Freeze the explicit feature set, parameters and source snapshot before any 2025 evaluation. No final test has been performed.
+The [turbidity sensitivity experiment](turbidity-sensitivity.md) compares the original nine-feature candidate and an eight-feature variant on the same rows, with identical HGB parameters. The eight-feature variant achieves 0.741604 mg/L RMSE and 44.42% low-DO recall. It is the recommended provisional primary candidate for owner review; the original nine-feature protocol above is not yet approved and must not be executed as a final evaluation. Freeze the explicit feature set, parameters and source snapshot before any 2025 evaluation. At this development stage no final test had been performed. The operator subsequently approved the eight-feature frozen protocol and completed the held-out evaluation; no further tuning on 2025 is permitted.
