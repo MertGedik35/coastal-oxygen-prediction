@@ -1,0 +1,9 @@
+{
+  "timestamp": "DateTime",
+  "temperature": "Temp_C",
+  "salinity": "Salinity_ppt",
+  "ph": "pH",
+  "turbidity": "Turb_NTU",
+  "depth": "SampleDepth_m",
+  "do": "DO_mg/L"
+}
