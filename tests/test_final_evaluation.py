@@ -25,11 +25,14 @@ class FinalEvaluationTests(unittest.TestCase):
                 final.evaluate(None, None, "")
             read.assert_not_called()
 
-    def test_existing_output_blocks_repeat(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(final, "check_versions"), patch.object(final, "preflight") as preflight:
-            with self.assertRaises(FileExistsError):
-                final.evaluate(None, tmp, final.APPROVAL)
-            preflight.assert_not_called()
+    def test_consumed_test_blocks_repeat_even_with_new_output(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(final, "read_snapshot") as read, patch.object(final, "fit_candidate") as fit:
+            for output in (Path(tmp), Path(tmp) / "unused"):
+                with self.assertRaisesRegex(RuntimeError, "already been consumed"):
+                    final.evaluate(None, output, final.APPROVAL)
+            read.assert_not_called()
+            fit.assert_not_called()
+            self.assertFalse((Path(tmp) / "unused").exists())
 
     def test_snapshot_hash_and_chronology(self):
         rows = [["2024-01-01 00:00",20,.2,7,15,1,8], ["2025-01-01 00:00",20,.2,7,15,1,6]]

@@ -81,7 +81,7 @@ The frozen model was refitted on 165,226 observations through 2024 and evaluated
 
 At the project screening threshold of DO below 5 mg/L, the model detects 800 of 1,664 low-DO observations and misses 864. The threshold is not a universal regulatory standard. May has the highest monthly RMSE (1.3132 mg/L), December the lowest (0.2928 mg/L). HGB has lower RMSE than the seasonal baseline in every test month.
 
-The [final results](docs/final-results-2025.md) document the monthly errors, provenance, and limitations. The [frozen protocol](docs/final-protocol.md) and original execution revision `5c509b9470fd0f6f9807d446321ee7a286dc90dd` are preserved. The 2025 test has been consumed and must not be used for tuning or model selection.
+The [final results](docs/final-results-2025.md) document the monthly errors, provenance, and limitations. The [frozen protocol](docs/final-protocol.md) and original execution revision `5c509b9470fd0f6f9807d446321ee7a286dc90dd` are preserved. The 2025 test has been consumed and must not be used for tuning or model selection. The current code disables repeat final evaluation. The original manifest and all nine saved artifact checksums were independently verified after the Drive reorganization.
 
 ## Limitations
 
