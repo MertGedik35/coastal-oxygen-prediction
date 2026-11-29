@@ -1,128 +1,97 @@
-# Coastal water dissolved oxygen prediction
+# Predicting Dissolved Oxygen Levels in Coastal Waters Using Physicochemical Measurements
 
-Can physicochemical measurements and calendar features estimate dissolved oxygen (DO) concentrations when a direct oxygen reading is unavailable?
+CENG399 · Izmir Institute of Technology · Group 8
 
-This CENG399 project at Izmir Institute of Technology studies that question using continuous measurements from Jug Bay on the Patuxent River, Maryland. It is a regression study of concurrent observations, not a forecast of future oxygen levels or a replacement for calibrated sensors.
+This project investigates whether concurrent water-quality measurements and calendar features can estimate dissolved oxygen (DO) concentrations at Jug Bay on the Patuxent River, Maryland. DO is important for aquatic ecosystems; estimating it from other measurements may help characterize water quality when direct readings are unavailable. The study is a regression experiment, not a forecast or a substitute for calibrated sensors.
 
-## Data availability
+## Results at a glance
 
-The source is the Maryland Department of Natural Resources (MD DNR), Eyes on the Bay continuous monitoring program, station JUG. Obtain your own export directly from the provider; access to the team's private Drive is not required. Raw and processed measurements are not redistributed under the [data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf).
+| Hourly observations | Study period | 2025 test R² | 2025 test RMSE |
+| :---: | :---: | :---: | :---: |
+| 173,276 | 2003–2025 | 0.9288 | 0.7708 mg/L |
 
-### Download the dataset
+The selected eight-feature histogram gradient boosting model (HGB) reduces held-out RMSE by **40.6%** compared with a training-derived seasonal median. It nevertheless misses more than half of the observed low-oxygen measurements.
 
-Open [Continuous Monitoring: Charts and Data Download](https://eyesonthebay.dnr.maryland.gov/contmon/ContMon.cfm). Use these settings:
+## Dataset and methodology
 
-| Form field | Selection |
-| --- | --- |
-| Station | Patuxent River - Jug Bay [JUG] |
-| Start date (MM/DD/YYYY) | 04/04/2003 |
-| End date (MM/DD/YYYY) | 12/31/2025 |
-| Parameters | Temperature (°C), Salinity (ppt), pH, Turbidity (NTU or FNU), Sampling Depth (m), Dissolved Oxygen (mg/L) |
-| Data output | Download Raw 'Continuous Measurement' 15min Data |
+The source is the Maryland Department of Natural Resources (MD DNR), [Eyes on the Bay continuous monitoring program](https://eyesonthebay.dnr.maryland.gov/contmon/ContMon.cfm), station Patuxent River – Jug Bay (JUG / PXT0455). The original export contains 15-minute observations. We exclude provisional 2026 records and incomplete observations, retain the first complete admissible observation per occupied hour, and use chronological splits.
 
-Click Submit and save the CSV from your Downloads folder. Do not select monthly calibration data or annual/monthly summaries. If the full range fails, export nonoverlapping date intervals and combine them with one header after checking the schema and units.
+![Data preparation and chronological evaluation](docs/figures/methodology.svg)
 
-The team's original export extends to 10/28/2026 and contains additional columns. The analysis excludes all 2026 observations and unused columns, so a new export ending in 2025 is sufficient. Selecting additional parameters is optional. The provider may revise archived observations; a fresh export is not guaranteed to be byte-identical to the original snapshot. Record the download date and your file's SHA-256.
+The target is DO (mg/L). Measured predictors are temperature, salinity, pH, sampling depth and (during development) turbidity. Four cyclic features encode time of day and day of year. Oxygen saturation is excluded to prevent target leakage. Ridge scaling is fitted on training data only. See the [data audit](docs/data-audit.md) and [methodology](docs/methodology.md).
 
-For the CSV schema, units, quality checks and original snapshot checksum, see the [technical data notes](data/README.md) and [data audit](docs/data-audit.md).
+## Exploratory data analysis
 
-## Getting started
+![Training-only Pearson correlations with DO](docs/figures/correlations.svg)
 
-### Google Colab
+Temperature has the strongest linear association with DO (r = −0.828), consistent with lower oxygen solubility in warmer water. The training median DO is 12.03 mg/L in February and 5.71 mg/L in August. These descriptive patterns motivate calendar features but do not establish causation. The [EDA notes](docs/eda-feature-review.md) describe the full exploratory analysis, including distributions, scatter plots and seasonal summaries.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb)
+## Model development
 
-1. [Open the study notebook](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb) in a fresh runtime. Run the setup cell to clone the repository and install dependencies.
-2. In the source-file cell, answer n to the Drive prompt if you prefer a local upload. Leave the input path blank and upload your downloaded CSV. Alternatively mount your own Drive and provide the full CSV path.
-3. Choose the output parent folder. The notebook creates a unique reproduction directory and never overwrites the original or existing hourly CSV.
-4. Review the schema and documented QA limitations, run data preparation, and optionally compare the reconstructed hourly CSV with an authorized reference copy. Original-snapshot counts are checked automatically; reference values are compared by column name and timestamp, independently of CSV byte formatting.
-5. Review the training-only EDA and reproduction.json evidence. Use the printed hourly CSV path in the separate training notebook below. The 2025 evaluation was completed separately; do not reuse it for model selection.
+Hyperparameters were selected by 2023 RMSE after fitting through 2022; selected configurations were refitted through 2023 and compared on 2024. A seasonal median serves as the reference alongside three ML algorithms.
 
-### Hands-on model training and hyperparameter comparison
+![2024 validation RMSE comparison](docs/figures/validation_rmse.svg)
 
-[![Open training notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/model_training.ipynb)
-
-Use the hourly CSV generated by the study notebook, or the team's restricted Drive copy if authorized. Run the model cells individually and inspect the metrics. The tuning protocol fits through 2022, selects settings by 2023 RMSE, refits through 2023, and compares on 2024. The 2025 test data are excluded. Results and run metadata are saved to a new output folder. Section 6 refits the selected settings, checks the saved validation metrics, serializes and reloads each development model, and produces diagnostic figures. Keep model binaries and figures containing individual observations in restricted storage; the 2025 test remains excluded. To reproduce an earlier saved run, use its original code revision and environment; the exporter rejects changed training source files. The candidate grid is intentionally small; a full optimization or improvement is not claimed until experiments finish.
-
-### Local execution
-
-CI is configured for Python 3.11 and 3.13. Clone the project, install dependencies, and copy your downloaded CSV to data/raw/jug_bay.csv (create the data/raw directory if needed).
-
-```bash
-git clone https://github.com/MertGedik35/coastal-oxygen-prediction.git
-cd coastal-oxygen-prediction
-python -m pip install -r requirements.txt
-python src/study.py data/raw/jug_bay.csv --mapping data/jug_bay_mapping.json --station-column Station --output outputs
-```
-
-For a verified single-station export without the Station header, omit --station-column Station. Use a custom mapping only if the headers differ. Use a fresh output folder for each run. The legacy --test flag is disabled. See the [completed final evaluation](docs/final-results-2025.md).
-
-## Data preprocessing
-
-The analysis excludes provisional 2026 records, incomplete observations and records failing the initial physical checks. The earliest complete admissible observation in each occupied clock hour is retained to reduce computation without averaging the target. Short low-oxygen events may nevertheless be missed. DO saturation is excluded to avoid leakage. See the [study protocol](docs/methodology.md) for details.
-
-## Experimental design
-
-| Model | Purpose |
-| --- | --- |
-| Seasonal median | Training-derived reference |
-| Ridge regression | Regularized linear baseline |
-| Random forest | Nonlinear relationships and interactions |
-| Histogram gradient boosting | Efficient nonlinear regression |
-
-Training: 2003–2023; validation: 2024; held-out test: 2025. Feature scaling is fitted only on training data for Ridge. Seasonal and time-of-day features use cyclic encoding. Model selection is based on validation RMSE; test evaluation is a separate explicit step. Report MAE, RMSE, R², recall and precision for DO below 5 mg/L, and seasonal errors. The threshold is a project screening convention, not a universal regulatory standard.
-
-## Results
-
-The original export contains 817,752 observations; 690,113 complete admissible observations through 2025 yield 173,276 hourly records. The raw-to-hourly reconstruction was verified in Colab against the stored reference data. See the [data audit](docs/data-audit.md) and [historical metadata review](docs/historical-metadata.md).
-
-### Development (2024 validation)
-
-| Model / feature set | MAE (mg/L) | RMSE (mg/L) | R² |
+| Model | MAE (mg/L) | RMSE (mg/L) | R² |
 | --- | ---: | ---: | ---: |
 | Seasonal median | 1.0590 | 1.3120 | 0.6901 |
-| Ridge (9) | 0.6528 | 0.8818 | 0.8600 |
-| Random forest (9) | 0.6074 | 0.7733 | 0.8924 |
-| HGB (9) | 0.5878 | 0.7512 | 0.8984 |
-| HGB (8, without turbidity) | 0.5814 | 0.7416 | 0.9010 |
+| Ridge (9 features) | 0.6528 | 0.8818 | 0.8600 |
+| Random forest (9 features) | 0.6074 | 0.7733 | 0.8924 |
+| HGB (9 features) | 0.5878 | 0.7512 | 0.8984 |
+| **HGB (8 features)** | **0.5814** | **0.7416** | **0.9010** |
 
-The [tuning experiment](docs/colab-training-2026-11-29.md) and [turbidity sensitivity](docs/turbidity-sensitivity.md) motivated selection of the eight-feature HGB: temperature, salinity, pH, depth and four cyclic calendar features. The same complete-case rows were retained; the eight-feature settings were inherited from the nine-feature search.
+Turbidity was removed from the final candidate because its historical measurement methods are not fully resolved and the paired validation RMSE was slightly lower without it. Low-DO recall decreased from 46.89% to 44.42%. The eight-feature model retained the same complete-case rows and inherited the nine-feature hyperparameters; no independent eight-feature search was performed.
 
-### Held-out 2025 evaluation (completed)
+See [hyperparameter comparison](docs/colab-training-2026-11-29.md), [turbidity sensitivity](docs/turbidity-sensitivity.md) and [model selection](docs/model-selection.md).
+
+## Final evaluation: 2025
+
+The frozen model was refitted on 165,226 observations through 2024 and evaluated on 8,050 held-out observations in 2025.
+
+![2025 held-out RMSE comparison](docs/figures/test_rmse.svg)
 
 | Model | MAE (mg/L) | RMSE (mg/L) | R² | Low-DO recall | Low-DO precision |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| HGB (8) | 0.5750 | 0.7708 | 0.9288 | 48.08% | 95.92% |
+| **HGB (8)** | 0.5750 | 0.7708 | 0.9288 | 48.08% | 95.92% |
 | Seasonal median | 1.0615 | 1.2986 | 0.7978 | 0% | Undefined |
 
-The frozen model was refitted on 165,226 observations through 2024 and tested on 8,050 observations in 2025. It reduces RMSE by about 40.6% compared with the seasonal reference but misses 864 of 1,664 low-DO observations. This is concurrent estimation at a single station, not future forecasting or a reliable warning system.
+![Low dissolved oxygen screening results](docs/figures/low_do_screening.svg)
 
-See [final results and provenance](docs/final-results-2025.md), the [frozen protocol](docs/final-protocol.md), and [model selection history](docs/model-selection.md). The test is consumed; do not tune or select models on it. The [final notebook](notebooks/final_evaluation.ipynb) documents the completed workflow. The original evaluation revision is 5c509b9470fd0f6f9807d446321ee7a286dc90dd; the numerical environment is specified in requirements-final.txt. Model binaries, row-level predictions and measurement-derived plots remain in restricted storage. Independent acquisition of a new provider export and external validation are not claimed.
+At the project screening threshold of DO below 5 mg/L, the model detects 800 of 1,664 low-DO observations and misses 864. The threshold is not a universal regulatory standard. May has the highest monthly RMSE (1.3132 mg/L), December the lowest (0.2928 mg/L). HGB has lower RMSE than the seasonal baseline in every test month.
+
+The [final results](docs/final-results-2025.md) document the monthly errors, provenance, and limitations. The [frozen protocol](docs/final-protocol.md) and original execution revision `5c509b9470fd0f6f9807d446321ee7a286dc90dd` are preserved. The 2025 test has been consumed and must not be used for tuning or model selection.
+
+## Limitations
+
+- The analysis covers a single monitoring station; external validation is needed.
+- Missing observations, long recording gaps and unresolved historical sensor metadata may affect representativeness.
+- First-complete hourly sampling misses 15.31% of training hours that contain at least one complete low-DO reading.
+- High annual R² does not imply reliable low-oxygen detection or future forecasting.
+
+## Reproduce the study
+
+Download an authorized export from the [MD DNR portal](https://eyesonthebay.dnr.maryland.gov/contmon/ContMon.cfm). Select Jug Bay, 04/04/2003–12/31/2025, the measured predictors and DO, and the raw 15-minute output. A new export may differ from the archived snapshot.
+
+| Notebook | Purpose |
+| --- | --- |
+| [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb) | Data preparation and EDA |
+| [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/model_training.ipynb) | Model training and validation |
+| [Final evaluation notebook](notebooks/final_evaluation.ipynb) | Read-only inspection of saved test artifacts for authorized users |
+
+See [reproduction instructions](docs/reproduction.md) for exact download settings, Colab steps and local execution. The repository contains code, aggregate results and documented procedures. Raw/processed measurements, row-level predictions, model binaries and plots containing individual measurements remain in restricted storage. The charts above visualize aggregate values already reported in the linked study notes.
 
 ## Repository structure
 
-| Path | Purpose |
+| Directory | Contents |
 | --- | --- |
-| [notebooks/jug_bay_study.ipynb](notebooks/jug_bay_study.ipynb) | Colab workflow |
-| [notebooks/model_training.ipynb](notebooks/model_training.ipynb) | Hands-on training and chronological tuning |
-| [src/tune.py](src/tune.py) | Small hyperparameter search |
-| [src/export_artifacts.py](src/export_artifacts.py) | Verified model export and validation diagnostics |
-| [src/study.py](src/study.py) | Data preparation, EDA and development evaluation |
-| [src/reproduce.py](src/reproduce.py) | Hourly reconstruction checks |
-| [src/sensitivity.py](src/sensitivity.py) | Development-only turbidity sensitivity |
-| [src/final_evaluation.py](src/final_evaluation.py) | Frozen held-out evaluation |
-| [notebooks/final_evaluation.ipynb](notebooks/final_evaluation.ipynb) | Completed final workflow and read-only result inspection |
-| [config/final_protocol.json](config/final_protocol.json) | Original frozen configuration |
-| [requirements-final.txt](requirements-final.txt) | Pinned numerical dependencies for final run |
-| [data/](data/) | Technical data notes and CSV mapping; no measurement files |
-| [docs/](docs/) | Methodology and audit evidence |
-| [tests/](tests/) | Unit tests |
-| [requirements.txt](requirements.txt) | Python dependencies |
+| [notebooks/](notebooks/) | Colab workflows |
+| [src/](src/) | Data preparation, training, evaluation and diagnostics |
+| [data/](data/) | Data schema and column mapping |
+| [docs/](docs/) | Study documentation and aggregate figures |
+| [config/](config/) | Frozen evaluation protocol |
+| [tests/](tests/) | Automated tests |
 
-## Collaboration
+## References and acknowledgements
 
-Work on separate branches and open pull requests for review. Keep source exports, student IDs, private course documents and credentials outside Git. Read [the study protocol](docs/methodology.md) before changing the data or evaluation procedure.
-
-Data attribution: Maryland Department of Natural Resources, Resource Assessment Service, Eyes on the Bay continuous monitoring program. Consult [the source guidance](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/DataInfo.cfm) before redistributing data.
-
-AI-assisted development is used in this project; team members must review, run and explain the work and disclose their actual AI use in course submissions.
+- Maryland Department of Natural Resources, Resource Assessment Service, [Eyes on the Bay](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/DataInfo.cfm). See the [data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf) before redistributing data.
+- AI-assisted development is used in this project. Team members must review, run and explain their work and disclose actual AI use in course submissions.
