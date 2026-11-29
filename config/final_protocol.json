@@ -1,0 +1,41 @@
+{
+  "protocol_id": "jug-bay-hgb8-v1",
+  "status": "candidate_frozen_pending_operator_approval",
+  "input_sha256": "a040dcf295bbb36b9bd1bc021b457a577d2333c1e3153be49142827ff8247154",
+  "train_through": 2024,
+  "test_year": 2025,
+  "train_rows": 165226,
+  "test_rows": 8050,
+  "features": [
+    "temperature",
+    "salinity",
+    "ph",
+    "depth",
+    "season_sin",
+    "season_cos",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "parameters": {
+    "learning_rate": 0.1,
+    "max_iter": 150,
+    "max_leaf_nodes": 63,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "low_do_threshold": 5,
+  "selection_metric": "2024 validation RMSE",
+  "validation_reference": {
+    "rmse": 0.741604,
+    "mae": 0.581444,
+    "r2": 0.900988,
+    "actual_low_do": 851,
+    "true_positive": 378
+  },
+  "versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "approval_phrase": "APPROVE JUG-BAY-HGB8-V1"
+}
