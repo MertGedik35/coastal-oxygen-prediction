@@ -4,9 +4,9 @@ Can water temperature, salinity, pH, turbidity and sampling depth explain dissol
 
 This CENG399 project at Izmir Institute of Technology studies that question using continuous measurements from Jug Bay on the Patuxent River, Maryland. It is a regression study of concurrent observations, not a forecast of future oxygen levels or a replacement for calibrated sensors.
 
-## Data
+## Data availability
 
-The source is the Maryland Department of Natural Resources [Eyes on the Bay continuous monitoring program](https://eyesonthebay.dnr.maryland.gov/contmon/ContMon.cfm), station JUG. Download 15-minute measurements for 2003–2025 following [the data guide](data/README.md). Provisional 2026 records and DO saturation are excluded.
+The source is the Maryland Department of Natural Resources [Eyes on the Bay continuous monitoring program](https://eyesonthebay.dnr.maryland.gov/contmon/ContMon.cfm), station JUG. Anyone can obtain their own 15-minute export directly from the provider. Follow the [step-by-step download and reproduction guide](data/README.md) for exact form settings, CSV headers, and Colab or local execution. No access to the team's private Drive is needed. Consult the [data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf); raw and derived measurement files are not redistributed here. Provisional 2026 records and DO saturation are excluded.
 
 To keep the study manageable, the primary analysis retains the earliest complete, physically admissible observation in each occupied hour. This avoids averaging away short low-oxygen events, although subsampling can still miss them. The preprocessing audit reports the change in low-DO prevalence and sample counts.
 
@@ -14,9 +14,9 @@ To keep the study manageable, the primary analysis retains the earliest complete
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb)
 
-The notebook runs the same Python functions as the command-line workflow. Use a shared Drive folder for the original CSV and analysis outputs. The repository does not redistribute raw measurements.
+The notebook runs the same Python functions as the command-line workflow. Upload your own source CSV directly in Colab or mount your own Drive. The repository does not redistribute raw measurements.
 
-For local execution, install the dependencies from `requirements.txt` and follow [the data guide](data/README.md) for column mapping and commands.
+For local execution, the [data guide](data/README.md) provides a clone-and-run command using the checked-in CSV mapping. A fresh provider export may differ from the original snapshot; the audit records the original checksum and expected counts.
 
 ## Experimental design
 
