@@ -2,6 +2,12 @@
 
 CENG399 · Izmir Institute of Technology · Group 8
 
+[![Python CI versions](https://img.shields.io/badge/Python-3.11%20%7C%203.13-3776AB?logo=python&logoColor=white)](https://github.com/MertGedik35/coastal-oxygen-prediction/blob/main/.github/workflows/tests.yml)
+[![Final experiment scikit-learn version](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?logo=scikitlearn&logoColor=white)](https://github.com/MertGedik35/coastal-oxygen-prediction/blob/main/requirements-final.txt)
+[![Study tests](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/tests.yml)
+[![Frozen protocol checks](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/final-protocol.yml/badge.svg?branch=main)](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/final-protocol.yml)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/jug_bay_study.ipynb)
+
 This project investigates whether concurrent water-quality measurements and calendar features can estimate dissolved oxygen (DO) concentrations at Jug Bay on the Patuxent River, Maryland. DO is important for aquatic ecosystems; estimating it from other measurements may help characterize water quality when direct readings are unavailable. The study is a regression experiment, not a forecast or a substitute for calibrated sensors.
 
 ## Results at a glance
