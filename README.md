@@ -11,6 +11,18 @@ CENG399 · Izmir Institute of Technology · Group 8
 
 This project investigates whether concurrent water-quality measurements and calendar features can estimate dissolved oxygen (DO) concentrations at Jug Bay on the Patuxent River, Maryland. DO is important for aquatic ecosystems; estimating it from other measurements may help characterize water quality when direct readings are unavailable. The study is a regression experiment, not a forecast or a substitute for calibrated sensors.
 
+## External recognition and bibliography
+
+On 4 December 2026, the Maryland Department of Natural Resources (MD DNR) confirmed by email that this project had been included in its official [Eyes on the Bay online bibliography](https://www.eyesonthebay.dnr.maryland.gov/eyesonthebay/citations_search.cfm).
+
+The public record lists the project as **Predicting Dissolved Oxygen Levels in Coastal Waters Using Physicochemical Measurements** (2026), under the author name **Gedik, Mert**, with Izmir Institute of Technology identified in the formatted citation. The item type is *Webpage*, and its title links directly to this [GitHub repository](https://github.com/MertGedik35/coastal-oxygen-prediction).
+
+In an all-years, all-publication-types search on 7 December 2026, this was the only Webpage entry and the only entry linking directly to a GitHub repository among 353 returned records. These observations describe the bibliography at the time of the search and may change.
+
+**Verify the listing:** Open the [official citation search](https://www.eyesonthebay.dnr.maryland.gov/eyesonthebay/citations_search.cfm), select All for publication type, publisher location and publication keywords, select 2026 for publication year, and click Search. Select the year next to the project to view the formatted citation.
+
+The bibliography listing acknowledges use of MD DNR data; it does not constitute peer review, scientific validation, or endorsement by the agency.
+
 ## Results at a glance
 
 | Hourly observations | Study period | 2025 test R² | 2025 test RMSE |
