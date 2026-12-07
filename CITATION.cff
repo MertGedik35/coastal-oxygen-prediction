@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it and acknowledge the original Maryland DNR data source."
+title: "Predicting Dissolved Oxygen Levels in Coastal Waters Using Physicochemical Measurements"
+type: software
+authors:
+  - family-names: Gedik
+    given-names: Mert
+    affiliation: "Izmir Institute of Technology"
+repository-code: "https://github.com/MertGedik35/coastal-oxygen-prediction"
+url: "https://github.com/MertGedik35/coastal-oxygen-prediction"
+license: BSD-3-Clause
