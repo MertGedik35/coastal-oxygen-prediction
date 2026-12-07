@@ -2,6 +2,8 @@
 
 CENG399 · Izmir Institute of Technology · Group 8
 
+**Group 8 members:** Mert Gedik, Alparslan Çakmak, and Arda Bilgehan.
+
 [![Python CI versions](https://img.shields.io/badge/Python-3.11%20%7C%203.13-3776AB?logo=python&logoColor=white)](https://github.com/MertGedik35/coastal-oxygen-prediction/blob/main/.github/workflows/tests.yml)
 [![Final experiment scikit-learn version](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?logo=scikitlearn&logoColor=white)](https://github.com/MertGedik35/coastal-oxygen-prediction/blob/main/requirements-final.txt)
 [![Study tests](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MertGedik35/coastal-oxygen-prediction/actions/workflows/tests.yml)
