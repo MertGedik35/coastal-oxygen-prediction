@@ -18,7 +18,7 @@ This project investigates whether concurrent water-quality measurements and cale
 - [External recognition and bibliography](#external-recognition-and-bibliography) · [Results at a glance](#results-at-a-glance)
 - [Dataset and methodology](#dataset-and-methodology) · [Exploratory data analysis](#exploratory-data-analysis) · [Model development](#model-development) · [Final evaluation](#final-evaluation-2025)
 - [Limitations](#limitations) · [Reproduce the study](#reproduce-the-study) · [Repository structure](#repository-structure)
-- [License and data rights](#license-and-data-rights) · [Citation](#citation) · [Authorship and course team](#authorship-and-course-team) · [References and acknowledgements](#references-and-acknowledgements)
+- [License and data rights](#license-and-data-rights) · [Citation](#citation) · [Team and software author](#team-and-software-author) · [References and acknowledgements](#references-and-acknowledgements)
 
 ## External recognition and bibliography
 
@@ -157,9 +157,9 @@ For results from the frozen 2025 evaluation, also identify the [original experim
 
 The suggested software reference is distinct from the external Eyes on the Bay bibliography entry. No DOI or journal publication is claimed.
 
-## Authorship and course team
+## Team and software author
 
-The Group 8 names at the top identify the CENG399 course team. The software citation credits Mert Gedik as the software author, consistent with the external bibliography entry. Course-team membership is separate from software authorship; it does not assign individual research contribution roles. Detailed contribution statements for the course project should reflect the actual work and be agreed by the team.
+Mert Gedik, Alparslan Çakmak and Arda Bilgehan are members of CENG399 Group 8. Mert Gedik developed the software in this repository and is listed as the author in the Maryland DNR bibliography.
 
 ## References and acknowledgements
 
