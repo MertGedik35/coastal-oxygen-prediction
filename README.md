@@ -13,6 +13,13 @@ CENG399 · Izmir Institute of Technology · Group 8
 
 This project investigates whether concurrent water-quality measurements and calendar features can estimate dissolved oxygen (DO) concentrations at Jug Bay on the Patuxent River, Maryland. DO is important for aquatic ecosystems; estimating it from other measurements may help characterize water quality when direct readings are unavailable. The study is a regression experiment, not a forecast or a substitute for calibrated sensors.
 
+## Contents
+
+- [External recognition and bibliography](#external-recognition-and-bibliography) · [Results at a glance](#results-at-a-glance)
+- [Dataset and methodology](#dataset-and-methodology) · [Exploratory data analysis](#exploratory-data-analysis) · [Model development](#model-development) · [Final evaluation](#final-evaluation-2025)
+- [Limitations](#limitations) · [Reproduce the study](#reproduce-the-study) · [Repository structure](#repository-structure)
+- [License and data rights](#license-and-data-rights) · [Citation](#citation) · [Authorship and course team](#authorship-and-course-team) · [References and acknowledgements](#references-and-acknowledgements)
+
 ## External recognition and bibliography
 
 On 4 December 2026, the Maryland Department of Natural Resources (MD DNR) confirmed by email that this project had been included in its official [Eyes on the Bay online bibliography](https://www.eyesonthebay.dnr.maryland.gov/eyesonthebay/citations_search.cfm).
@@ -139,6 +146,20 @@ See [reproduction instructions](docs/reproduction.md) for exact download setting
 Original research software (Python source, executable notebook code, tests and software configuration) is available under the [BSD 3-Clause License](LICENSE), to the extent that the contributors hold or are authorized to grant the relevant rights. The license does not imply endorsement by Izmir Institute of Technology or the data provider.
 
 The software license does not grant rights to Maryland DNR measurements, derived datasets, trained model artifacts, research figures, reports, or other third-party materials. The [Maryland DNR data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf) remains applicable. Obtain source data from the provider and follow its attribution and redistribution requirements. When using the research software in scholarly work, please acknowledge this repository and cite the original data source.
+
+## Citation
+
+If you use this research software, please cite the repository using the machine-readable [CITATION.cff](CITATION.cff) file or GitHub's **Cite this repository** feature. A suggested human-readable reference is:
+
+> Gedik, M. (2026). *Predicting dissolved oxygen levels in coastal waters using physicochemical measurements* [Research software]. GitHub. https://github.com/MertGedik35/coastal-oxygen-prediction
+
+For results from the frozen 2025 evaluation, also identify the [original experiment revision](https://github.com/MertGedik35/coastal-oxygen-prediction/tree/5c509b9470fd0f6f9807d446321ee7a286dc90dd). Cite and acknowledge the original Maryland DNR dataset separately in accordance with its data use policy.
+
+The suggested software reference is distinct from the external Eyes on the Bay bibliography entry. No DOI or journal publication is claimed.
+
+## Authorship and course team
+
+The Group 8 names at the top identify the CENG399 course team. The software citation credits Mert Gedik as the software author, consistent with the external bibliography entry. Course-team membership is separate from software authorship; it does not assign individual research contribution roles. Detailed contribution statements for the course project should reflect the actual work and be agreed by the team.
 
 ## References and acknowledgements
 
