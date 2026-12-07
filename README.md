@@ -159,7 +159,7 @@ The suggested software reference is distinct from the external Eyes on the Bay b
 
 ## Team and software author
 
-Mert Gedik, Alparslan Çakmak and Arda Bilgehan are members of CENG399 Group 8. Mert Gedik developed the software in this repository and is listed as the author in the Maryland DNR bibliography.
+This research is part of our CENG399 Group 8 project. Our team members are Mert Gedik, Alparslan Çakmak and Arda Bilgehan. Mert Gedik developed the software in this repository and is listed as the author in the Maryland DNR bibliography.
 
 ## References and acknowledgements
 
