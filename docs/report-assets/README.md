@@ -25,7 +25,7 @@ Observed rates are conditional on retained measurements. Missing hours are not a
 
 ## Reproduction
 
-The four source PRs must be integrated first (or their exact aggregate inputs placed in an alternate source directory). Source commits and SHA-256 digests are pinned; the generator refuses changed inputs. The report assets PR contains only derived outputs and does not duplicate the dependency files.
+The four source PRs provide the aggregate inputs in the integrated repository (alternatively place their exact files in a separate source directory). Source commits and SHA-256 digests are pinned; the generator refuses changed inputs. Derived outputs do not duplicate the dependency files.
 
 | Source | Verified commit |
 |---|---|
@@ -44,3 +44,5 @@ python -m unittest discover -s tests -v
 ```
 
 The generator validates source hashes, confusion identities, denominator-derived prevalence and coverage, cross-analysis counts, pooled RMSE, 2024 reference scores, and month-standardization accounting. Tables preserve underlying aggregate precision; plotted annotations are rounded for readability. Vector SVG outputs are committed; local PNG renders were inspected, but PNG/PDF duplicates are not committed.
+
+Data included in this document were provided by the Maryland Department of Natural Resources Tidewater Ecosystem Assessment Division. The software license does not grant rights to data or research figures; see the [data use policy](https://eyesonthebay.dnr.maryland.gov/eyesonthebay/documents/EyesOnTheBay_datause.pdf).
