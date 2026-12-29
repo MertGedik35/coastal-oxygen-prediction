@@ -1,0 +1,85 @@
+{
+  "stage": "retrospective_development_2024",
+  "input_sha256": "a040dcf295bbb36b9bd1bc021b457a577d2333c1e3153be49142827ff8247154",
+  "fit_rows": 157391,
+  "actual_threshold_mg_L": 5.0,
+  "selection_rule": "maximize 2024 F1 among the three thresholds; lower threshold breaks exact ties",
+  "protocol_id": "jug-bay-hgb8-v1",
+  "features": [
+    "temperature",
+    "salinity",
+    "ph",
+    "depth",
+    "season_sin",
+    "season_cos",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "parameters": {
+    "learning_rate": 0.1,
+    "max_iter": 150,
+    "max_leaf_nodes": 63,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "python": "3.12.16"
+  },
+  "validation_reference": {
+    "n": 7835,
+    "mae": 0.5814442473469247,
+    "rmse": 0.7416038001448609,
+    "r2": 0.9009876914643822,
+    "actual_low_do": 851,
+    "predicted_low_do": 586,
+    "true_positive": 378,
+    "low_do_recall": 0.44418331374853115,
+    "low_do_precision": 0.6450511945392492
+  },
+  "rows": [
+    {
+      "alert_threshold_mg_L": 5.0,
+      "n": 7835,
+      "actual_low": 851,
+      "predicted_low": 586,
+      "tp": 378,
+      "fp": 208,
+      "fn": 473,
+      "tn": 6776,
+      "precision": 0.6450511945392492,
+      "recall": 0.44418331374853115,
+      "f1": 0.5260960334029228
+    },
+    {
+      "alert_threshold_mg_L": 5.5,
+      "n": 7835,
+      "actual_low": 851,
+      "predicted_low": 1106,
+      "tp": 647,
+      "fp": 459,
+      "fn": 204,
+      "tn": 6525,
+      "precision": 0.5849909584086799,
+      "recall": 0.7602820211515864,
+      "f1": 0.6612161471640265
+    },
+    {
+      "alert_threshold_mg_L": 6.0,
+      "n": 7835,
+      "actual_low": 851,
+      "predicted_low": 1621,
+      "tp": 804,
+      "fp": 817,
+      "fn": 47,
+      "tn": 6167,
+      "precision": 0.4959901295496607,
+      "recall": 0.9447708578143361,
+      "f1": 0.6504854368932039
+    }
+  ],
+  "selected_development_threshold_mg_L": 5.5,
+  "test_scored": false
+}
