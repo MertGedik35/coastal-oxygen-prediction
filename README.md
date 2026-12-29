@@ -62,23 +62,23 @@ Temperature has the strongest linear association with DO (r = −0.828), consist
 
 ## Model development
 
-Hyperparameters were selected by 2023 RMSE after fitting through 2022; selected configurations were refitted through 2023 and compared on 2024. A seasonal median serves as the reference alongside three ML algorithms.
+Hyperparameters were selected by 2023 RMSE after fitting through 2022; selected configurations were refitted through 2023 and compared on 2024. A seasonal median serves as the reference alongside three ML algorithms. The earlier fixed-setting feature comparison yielded 0.75188 mg/L for nine-feature HGB (31 leaves); the tuned 2024 validation result below is 0.751244 mg/L (63 leaves). These experiments also used different software environments, so the difference cannot be attributed solely to hyperparameter selection.
 
 ![2024 validation RMSE comparison](docs/figures/validation_rmse.png)
 
 *Figure 3. Original Colab model comparison for the nine-feature candidates and seasonal reference. The later eight-feature sensitivity result appears in the table below.*
 
-| Model | MAE (mg/L) | RMSE (mg/L) | R² |
-| --- | ---: | ---: | ---: |
-| Seasonal median | 1.0590 | 1.3120 | 0.6901 |
-| Ridge (9 features) | 0.6528 | 0.8818 | 0.8600 |
-| Random forest (9 features) | 0.6074 | 0.7733 | 0.8924 |
-| HGB (9 features) | 0.5878 | 0.7512 | 0.8984 |
-| **HGB (8 features)** | **0.5814** | **0.7416** | **0.9010** |
+| Model | Experiment stage | MAE (mg/L) | RMSE (mg/L) | R² |
+| --- | --- | ---: | ---: | ---: |
+| Seasonal median | Colab validation | 1.0590 | 1.3120 | 0.6901 |
+| Ridge (9 features) | Colab validation | 0.6528 | 0.8818 | 0.8600 |
+| Random forest (9 features) | Colab validation | 0.6074 | 0.7733 | 0.8924 |
+| HGB (9 features) | Colab validation / paired sensitivity reference | 0.5878 | 0.7512 | 0.8984 |
+| **HGB (8 features)** | **Paired sensitivity** | **0.5814** | **0.7416** | **0.9010** |
 
 Turbidity was removed from the final candidate because its historical measurement methods are not fully resolved and the paired validation RMSE was slightly lower without it. Low-DO recall decreased from 46.89% to 44.42%. The eight-feature model retained the same complete-case rows and inherited the nine-feature hyperparameters; no independent eight-feature search was performed.
 
-See [hyperparameter comparison](docs/colab-training-2026-11-29.md), [turbidity sensitivity](docs/turbidity-sensitivity.md) and [model selection](docs/model-selection.md).
+See the [RMSE experiment provenance](docs/rmse-experiment-provenance.md) for the exact recorded scores, configuration, periods, row counts and environment of each stage. Further details: [hyperparameter comparison](docs/colab-training-2026-11-29.md), [turbidity sensitivity](docs/turbidity-sensitivity.md) and [model selection](docs/model-selection.md).
 
 ## Final evaluation: 2025
 

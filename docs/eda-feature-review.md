@@ -25,6 +25,8 @@ Compare the five measured variables against those variables plus sine/cosine pai
 
 ## Preliminary 2024 validation results
 
+These are fixed-setting feature comparisons, not tuned-model scores. For example, HGB(9) at 0.75188 mg/L used the initial 31-leaf configuration; the later 0.751244 mg/L score used 63 leaves and a different software environment. See the [RMSE experiment provenance](rmse-experiment-provenance.md#2-fixed-settings-and-feature-comparison-a).
+
 MAE and RMSE are in mg/L. Low-DO recall and precision use actual and predicted DO < 5 mg/L.
 
 | Model | Features | MAE | RMSE | R² | Low-DO recall | Low-DO precision |
