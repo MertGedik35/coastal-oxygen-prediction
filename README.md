@@ -17,7 +17,7 @@ This project investigates whether concurrent water-quality measurements and cale
 
 - [External recognition and bibliography](#external-recognition-and-bibliography) · [Results at a glance](#results-at-a-glance)
 - [Dataset and methodology](#dataset-and-methodology) · [Exploratory data analysis](#exploratory-data-analysis) · [Model development](#model-development) · [Final evaluation](#final-evaluation-2025)
-- [Limitations](#limitations) · [Reproduce the study](#reproduce-the-study) · [Repository structure](#repository-structure)
+- [Retrospective feedback analyses](#retrospective-feedback-analyses) · [Limitations](#limitations) · [Reproduce the study](#reproduce-the-study) · [Repository structure](#repository-structure)
 - [License and data rights](#license-and-data-rights) · [Citation](#citation) · [Team and software author](#team-and-software-author) · [References and acknowledgements](#references-and-acknowledgements)
 
 ## External recognition and bibliography
@@ -111,6 +111,49 @@ At the project screening threshold of DO below 5 mg/L, the model detects 800 of 
 
 The [final results](docs/final-results-2025.md) document the monthly errors, provenance, and limitations. The [frozen protocol](docs/final-protocol.md) and original execution revision `5c509b9470fd0f6f9807d446321ee7a286dc90dd` are preserved. The 2025 test has been consumed and must not be used for tuning or model selection. The current code disables repeat final evaluation. The original manifest and all nine saved artifact checksums were independently verified after the Drive reorganization.
 
+## Retrospective feedback analyses
+
+The following follow-up analyses address instructor feedback. They are separate from the original frozen 2025 experiment: no final model was loaded, refitted or used to generate new 2025 predictions.
+
+### Alert threshold trade-off
+
+The actual low-DO definition remains strictly below 5 mg/L. We compared three predicted-DO alert cutoffs using the 2024 development data and independently applied them to the original saved 2025 predictions. Maximizing 2024 F1 over the prespecified grid selected 5.5 mg/L. The original primary evaluation remains the 5.0 mg/L cutoff.
+
+| Alert cutoff (mg/L) | 2024 precision | 2024 recall | 2025 precision | 2025 recall | 2025 false negatives |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5.0 | 64.51% | 44.42% | 95.92% | 48.08% | 864 |
+| 5.5 | 58.50% | 76.03% | 87.74% | 74.40% | 426 |
+| 6.0 | 49.60% | 94.48% | 74.32% | 89.06% | 182 |
+
+![Threshold sensitivity across development and saved test predictions](docs/report-assets/01-threshold-tradeoff.svg)
+
+The higher cutoffs catch more low-DO observations at the cost of more false alerts. These are retrospective screening scenarios, not a validated operational alarm system. See [threshold sensitivity](docs/threshold-sensitivity.md).
+
+### Observed low-DO prevalence shift
+
+The observed complete-case hourly low-DO proportion increased from 7.42% (11,684/157,391) in 2003–2023 to 20.67% (1,664/8,050) in 2025. Reweighting historical monthly rates by the 2025 month mix gives 7.30%; the difference is primarily within months (+13.37 percentage points), not the month mix (−0.12 pp). June–August account for 83% of observed 2025 low-DO hours. Raw-data and coverage sensitivity support an observed prevalence shift, but missingness, sensor context and environmental covariates do not establish a physical cause.
+
+![Monthly observed prevalence and coverage](docs/report-assets/03-monthly-prevalence-coverage.svg)
+
+See [prevalence shift analysis](docs/low-do-prevalence-shift.md) for coverage, covariate comparisons and regional context.
+
+### Multi-year paired HGB comparison
+
+Ten expanding-window development folds (2015–2024 validation; training 2003 through each preceding year) use identical complete-case rows and the fixed 63-leaf HGB settings. Pooled out-of-fold metrics on 78,688 observations:
+
+| Model | RMSE (mg/L) | MAE (mg/L) | R² | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HGB (8) | 0.712794 | 0.552848 | 0.918359 | 68.41% | 44.65% |
+| HGB (9) | 0.697398 | 0.540285 | 0.921848 | 68.32% | 45.90% |
+
+![Paired HGB development comparison](docs/report-assets/05-paired-model-comparison.svg)
+
+HGB(9) has lower RMSE in eight of ten years. HGB(8)'s 2024 improvement does not generalize across the examined folds; its omission of turbidity reflects unresolved NTU/FNU comparability and a performance trade-off, not general superiority. Overlapping training windows and temporal dependence limit inference. The original HGB(8) test result is retained without reselection. See [paired development years](docs/paired-development-years.md).
+
+### Reporting and reproducibility
+
+The [experiment provenance](docs/rmse-experiment-provenance.md) distinguishes the initial 31-leaf 0.75188 mg/L RMSE from the later 63-leaf 0.751244 mg/L RMSE and identifies differing software environments. [Report-ready figures, tables and captions](docs/report-assets/README.md) are derived from pinned public aggregates, and [reproduction instructions](docs/reproduction.md#retrospective-feedback-analyses) describe the follow-up scripts. See the [feedback response summary](docs/instructor-feedback-response.md) for the evidence map and remaining scientific limitations.
+
 ## Limitations
 
 - The analysis covers a single monitoring station; external validation is needed.
@@ -128,7 +171,7 @@ Download an authorized export from the [MD DNR portal](https://eyesonthebay.dnr.
 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MertGedik35/coastal-oxygen-prediction/blob/main/notebooks/model_training.ipynb) | Model training and validation |
 | [Final evaluation notebook](notebooks/final_evaluation.ipynb) | Read-only inspection of saved test artifacts for authorized users |
 
-See [reproduction instructions](docs/reproduction.md) for exact download settings, Colab steps and local execution. The repository contains code, aggregate results and documented procedures. Raw/processed measurements, row-level predictions, model binaries and plots containing individual measurements remain in restricted storage. The six PNG figures above are original Matplotlib outputs from the training-only EDA, 2024 model development and frozen 2025 evaluation. Only aggregate statistical figures are published; individual-observation scatter plots, raw/processed CSVs, row-level predictions and trained model files remain in restricted storage. The workflow diagram and screening illustration summarize documented counts.
+See [reproduction instructions](docs/reproduction.md) for exact download settings, Colab steps and local execution. The repository contains code, aggregate results and documented procedures. Raw/processed measurements, row-level predictions, model binaries and plots containing individual measurements remain in restricted storage. The six historical PNG figures are original Matplotlib outputs from the training-only EDA, 2024 model development and frozen 2025 evaluation. Only aggregate statistical figures are published; individual-observation scatter plots, raw/processed CSVs, row-level predictions and trained model files remain in restricted storage. The workflow diagram and screening illustration summarize documented counts.
 
 ## Repository structure
 
@@ -137,7 +180,8 @@ See [reproduction instructions](docs/reproduction.md) for exact download setting
 | [notebooks/](notebooks/) | Colab workflows |
 | [src/](src/) | Data preparation, training, evaluation and diagnostics |
 | [data/](data/) | Data schema and column mapping |
-| [docs/](docs/) | Study documentation and aggregate figures |
+| [docs/](docs/) | Study documentation, aggregate results and figures |
+| [docs/report-assets/](docs/report-assets/) | Final-report figures, tables, captions and reproduction instructions |
 | [config/](config/) | Frozen evaluation protocol |
 | [tests/](tests/) | Automated tests |
 

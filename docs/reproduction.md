@@ -57,3 +57,25 @@ For a verified single-station export without the Station header, omit --station-
 ### Inspect the completed final test
 
 Open [the read-only notebook](../notebooks/final_evaluation.ipynb) with authorized access to the organized outputs folder. The notebook verifies the original manifest and all nine artifact hashes before displaying the saved results. The current main branch rejects any new final evaluation. Use a fresh runtime after installing packages to avoid stale imports.
+
+## Retrospective feedback analyses
+
+The original protocol and consumed 2025 test remain unchanged. The following analysis commands require the exact authorized snapshots or saved artifacts; a fresh provider export may not match the pinned hashes. Do not publish inputs, fitted models or row-level predictions. Use new output paths (commands below are examples, not private paths).
+
+```bash
+python src/threshold_analysis.py development /path/to/hourly.csv --output /path/to/development.json
+python src/threshold_analysis.py saved-test /path/to/manifest.json /path/to/test_predictions.csv /path/to/development.json --output /path/to/saved-test.json
+python src/prevalence_analysis.py /path/to/raw.csv /path/to/hourly.csv --output /path/to/prevalence.json
+python src/paired_year_analysis.py /path/to/hourly.csv --output /path/to/paired.json
+```
+
+Threshold selection uses the 2024 development results only; the saved-test command verifies and reads previously generated predictions, without loading or fitting the final model. The prevalence analysis is descriptive and verifies the raw-to-hourly reconstruction. Paired model sensitivity fits only development years through 2024.
+
+The four public aggregate results in [docs/results](results/) and the [RMSE provenance](rmse-experiment-provenance.md) can be used without restricted inputs to regenerate the report assets. The committed render used Python 3.12.16, NumPy 2.3.5 and Matplotlib 3.10.8; fitting used pandas 2.2.3 and scikit-learn 1.8.0. This is a separate environment from the historical frozen evaluation.
+
+```bash
+python src/report_assets.py --source docs --output /path/to/report-assets --formats svg png pdf
+python -m unittest discover -s tests -v
+```
+
+The numerical source hashes are checked before rendering; changed package versions may change file-level graphics metadata or appearance. See [report assets](report-assets/README.md) for figure captions, table definitions and caveats.
